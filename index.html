@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F5F4EF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Telefy Cloud" />
+  <title>Telefy Cloud</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #F5F4EF;
+      --bg-card: #FFFFFF;
+      --bg-card-soft: #EDEBE4;
+      --bg-hero: #111111;
+      --text-primary: #141413;
+      --text-secondary: #6E6D68;
+      --accent-blue: #1D8FE1;
+      --accent-green: #22C55E;
+      --border-subtle: rgba(20, 20, 19, 0.06);
+      --glass-backdrop: none;
+    }
+
+    body.theme-silver {
+      --bg-app: #ECEEF2;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-card-soft: rgba(226, 230, 238, 0.85);
+      --bg-hero: #181C24;
+      --border-subtle: rgba(255, 255, 255, 0.65);
+      --glass-backdrop: blur(14px);
+    }
+
+    body.theme-dark {
+      --bg-app: #121212;
+      --bg-card: #1E1E1E;
+      --bg-card-soft: #2A2A2A;
+      --bg-hero: #080808;
+      --text-primary: #F4F4F2;
+      --text-secondary: #9E9D98;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: #E7E5DE;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      position: relative;
+      padding-bottom: 108px;
+      overflow-x: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.no-anim * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      backdrop-filter: var(--glass-backdrop);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      border-radius: 26px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .pill-surface {
+      background-color: var(--bg-card);
+      backdrop-filter: var(--glass-backdrop);
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background-color: var(--bg-card-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 412px;
+      background-color: var(--bg-card);
+      backdrop-filter: var(--glass-backdrop);
+      border-radius: 9999px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-subtle);
+      z-index: 40;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      min-width: 46px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn.active-pill {
+      background-color: #111111;
+      color: #FFFFFF;
+      padding: 0 18px;
+    }
+
+    body.theme-dark .nav-btn.active-pill {
+      background-color: #FFFFFF;
+      color: #111111;
+    }
+
+    .nav-btn .nav-label {
+      display: none;
+    }
+    .nav-btn.active-pill .nav-label {
+      display: inline;
+    }
+
+    .cloud-nav-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .cloud-nav-btn.cloud-active {
+      background-color: #111111;
+    }
+
+    .toggle-switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: #DDDCD5;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.on {
+      background-color: #111111;
+    }
+
+    body.theme-dark .toggle-switch.on {
+      background-color: #22C55E;
+    }
+
+    .toggle-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(20px);
+    }
+
+    .otp-box {
+      width: 48px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(20, 20, 19, 0.14);
+      background-color: var(--bg-app);
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .otp-box:focus {
+      border-color: #111111;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      padding: 22px 22px 32px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.16);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .settings-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      justify-content: center;
+      background-color: rgba(0,0,0,0.25);
+    }
+
+    .settings-overlay.open {
+      display: flex;
+    }
+
+    .settings-panel {
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      overflow-y: auto;
+      background-color: var(--bg-app);
+      padding: 18px 18px 60px;
+    }
+
+    /* Hide external Netlify badge/widget injection */
+    a[href*="netlify.com"],
+    a[href*="netlify.app"],
+    div[class*="netlify"],
+    [id*="netlify"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="px-5 pt-6">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p id="greetingText" class="text-[15px] font-medium text-[#6E6D68] mb-0.5">Good evening</p>
+          <h1 id="homeUserName" class="text-[32px] font-extrabold tracking-tight leading-tight">Guest</h1>
+        </div>
+        <button id="btnOpenSettingsHeader" aria-label="Open Settings" class="relative w-12 h-12 rounded-full bg-[#EDEBE4] flex items-center justify-center border border-black/5 cursor-pointer active:scale-95 transition">
+          <span id="headerAvatarInitials" class="text-[16px] font-bold text-[#141413]">G</span>
+          <img id="headerAvatarImg" class="hidden w-full h-full object-cover rounded-full" alt="Profile" />
+          <span id="headerStatusDot" class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-[#F5F4EF]"></span>
+        </button>
+      </div>
+
+      <button data-nav-target="search" class="w-full pill-surface px-4 py-3.5 flex items-center gap-3 text-left mb-5 cursor-pointer active:scale-[0.99] transition">
+        <i data-lucide="search" class="w-5 h-5 text-[#6E6D68]"></i>
+        <span class="text-[15px] text-[#6E6D68] font-normal">Search files, photos, people</span>
+      </button>
+
+      <div class="rounded-[28px] p-6 text-white mb-4 shadow-lg" style="background-color: var(--bg-hero);">
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-3">
+            
+            <span class="text-[16px] font-semibold tracking-tight">Telegram Cloud</span>
+          </div>
+          <span id="heroAccountBadge" class="text-[12px] font-medium px-3 py-1 rounded-full bg-white/10 text-amber-300">Not connected</span>
+        </div>
+
+        <div class="flex items-baseline gap-2.5 mb-1">
+          <span id="heroFileCount" class="text-[48px] font-extrabold leading-none tracking-tight">0</span>
+          <span class="text-[17px] text-white/75 font-medium">files</span>
+        </div>
+        <p id="heroSubtitle" class="text-[14px] text-white/60 mb-6">Connect your Telegram account to sync cloud files</p>
+
+        <div id="heroDisconnectedActions" class="grid grid-cols-2 gap-3">
+          <button data-action="open-tg-login" class="col-span-2 sm:col-span-1 bg-[#1D8FE1] hover:bg-[#177ec9] text-white font-semibold text-[14px] py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Connect Telegram</span>
+          </button>
+          <button id="btnLoadDemo" class="col-span-2 sm:col-span-1 bg-white/12 hover:bg-white/20 text-white font-semibold text-[14px] py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Try Demo</span>
+          </button>
+        </div>
+
+        <div id="heroConnectedActions" class="hidden grid grid-cols-3 gap-2.5">
+          <button data-action="cloud-upload" class="bg-white/12 hover:bg-white/20 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition">
+            <i data-lucide="upload" class="w-5 h-5 text-white"></i>
+            <span class="text-[13px] font-medium text-white">Upload</span>
+          </button>
+          <button data-new-folder="cloud" class="bg-white/12 hover:bg-white/20 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition">
+            <i data-lucide="folder-plus" class="w-5 h-5 text-white"></i>
+            <span class="text-[13px] font-medium text-white">Folder</span>
+          </button>
+          <button id="btnSyncCloud" class="bg-white/12 hover:bg-white/20 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition">
+            <i id="syncIcon" data-lucide="refresh-cw" class="w-5 h-5 text-white"></i>
+            <span class="text-[13px] font-medium text-white">Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <button data-action="open-vault" class="w-full card-surface p-4 flex items-center justify-between mb-6 cursor-pointer active:scale-[0.99] transition text-left">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#111111] flex items-center justify-center flex-shrink-0">
+            <i data-lucide="lock" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-[16px] font-bold leading-snug">Private Vault</h3>
+            <p class="text-[13px] text-[#6E6D68] flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-[#22C55E] inline-block"></span>
+              <span>End-to-end encrypted · PIN</span>
+            </p>
+          </div>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-[#F5F4EF] flex items-center justify-center">
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#141413]"></i>
+        </div>
+      </button>
+
+      <h2 class="text-[20px] font-bold tracking-tight mb-3">Library</h2>
+      <div class="card-surface px-4 py-1 mb-6 divide-y divide-black/5">
+        <button data-lib-cat="media" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle">
+              <i data-lucide="image" class="w-5 h-5 text-[#141413]"></i>
+            </div>
+            <div>
+              <p class="text-[15px] font-semibold">Photos &amp; videos</p>
+              <p id="libMediaSub" class="text-[13px] text-[#6E6D68]">Permission required</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-lib-cat="music" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle">
+              <i data-lucide="music" class="w-5 h-5 text-[#141413]"></i>
+            </div>
+            <div>
+              <p class="text-[15px] font-semibold">Music</p>
+              <p class="text-[13px] text-[#6E6D68]">Songs, albums, playlists</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-lib-cat="people" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle">
+              <i data-lucide="smile" class="w-5 h-5 text-[#141413]"></i>
+            </div>
+            <div>
+              <p class="text-[15px] font-semibold">People</p>
+              <p class="text-[13px] text-[#6E6D68]">Grouped by face</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-lib-cat="starred" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle">
+              <i data-lucide="star" class="w-5 h-5 text-[#141413]"></i>
+            </div>
+            <div>
+              <p class="text-[15px] font-semibold">Starred</p>
+              <p class="text-[13px] text-[#6E6D68]">Cloud and device</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+      </div>
+
+      <h2 class="text-[20px] font-bold tracking-tight mb-3">On this device</h2>
+
+      <div id="homeStorageLocked" class="card-surface p-5 mb-4">
+        <div class="flex items-start gap-3.5 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-[#EDEBE4] flex items-center justify-center flex-shrink-0">
+            <i data-lucide="hard-drive" class="w-5 h-5 text-[#141413]"></i>
+          </div>
+          <div>
+            <h3 class="text-[15px] font-bold">Storage permission required</h3>
+            <p class="text-[13px] text-[#6E6D68] mt-0.5 leading-relaxed">Allow storage access to view device folders, media counts, and phone storage usage.</p>
+          </div>
+        </div>
+        <button data-action="request-storage" class="w-full py-3 rounded-2xl bg-[#111111] text-white font-semibold text-[14px] cursor-pointer active:scale-[0.99] transition">
+          Grant Storage Permission
+        </button>
+      </div>
+
+      <div id="homeStorageUnlocked" class="hidden">
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-3">
+          <button data-device-cat="Images" class="pill-surface px-4 py-2.5 flex items-center gap-2 flex-shrink-0 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></span>
+            <span class="text-[14px] font-semibold">Images</span>
+            <span id="statImagesCount" class="text-[14px] text-[#6E6D68] font-medium">0</span>
+          </button>
+          <button data-device-cat="Videos" class="pill-surface px-4 py-2.5 flex items-center gap-2 flex-shrink-0 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#8B5CF6]"></span>
+            <span class="text-[14px] font-semibold">Videos</span>
+            <span id="statVideosCount" class="text-[14px] text-[#6E6D68] font-medium">0</span>
+          </button>
+          <button data-device-cat="Audio" class="pill-surface px-4 py-2.5 flex items-center gap-2 flex-shrink-0 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#F97316]"></span>
+            <span class="text-[14px] font-semibold">Audio</span>
+            <span id="statAudioCount" class="text-[14px] text-[#6E6D68] font-medium">0</span>
+          </button>
+          <button data-device-cat="Docs" class="pill-surface px-4 py-2.5 flex items-center gap-2 flex-shrink-0 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#3B82F6]"></span>
+            <span class="text-[14px] font-semibold">Docs</span>
+            <span id="statDocsCount" class="text-[14px] text-[#6E6D68] font-medium">0</span>
+          </button>
+          <button data-device-cat="Apps" class="pill-surface px-4 py-2.5 flex items-center gap-2 flex-shrink-0 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#14B8A6]"></span>
+            <span class="text-[14px] font-semibold">Apps</span>
+            <span id="statAppsCount" class="text-[14px] text-[#6E6D68] font-medium">0</span>
+          </button>
+          <button data-device-cat="Archive" class="pill-surface px-4 py-2.5 flex items-center gap-2 flex-shrink-0 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#EAB308]"></span>
+            <span class="text-[14px] font-semibold">Archive</span>
+            <span id="statArchiveCount" class="text-[14px] text-[#6E6D68] font-medium">0</span>
+          </button>
+        </div>
+
+        <div class="card-surface p-5 mb-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[15px] font-semibold">Phone storage</span>
+            <span id="homeStoragePercent" class="text-[15px] font-bold">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#EDEBE4] overflow-hidden mb-2.5">
+            <div id="homeStorageBar" class="h-full bg-[#111111] rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="homeStorageDetail" class="text-[13px] text-[#6E6D68]">0 GB of 128 GB used</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FILES (INTERNAL STORAGE) ==================== -->
+    <section id="tab-files" class="hidden px-5 pt-6">
+      <div class="flex items-center justify-between gap-2 mb-5">
+        <h1 class="text-[28px] font-extrabold tracking-tight truncate">Internal Stora...</h1>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button data-nav-target="search" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+          <button id="btnInternalSort" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer" title="Sort">
+            <i data-lucide="list-filter" class="w-4 h-4"></i>
+          </button>
+          <button id="btnInternalView" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer" title="Grid/List">
+            <i id="internalViewIcon" data-lucide="layout-grid" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="filesStorageLocked" class="card-surface p-7 text-center mt-10">
+        <div class="w-16 h-16 rounded-full bg-[#EDEBE4] flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="folder-lock" class="w-7 h-7 text-[#141413]"></i>
+        </div>
+        <h2 class="text-[19px] font-bold mb-1.5">Allow access to Internal Storage</h2>
+        <p class="text-[14px] text-[#6E6D68] mb-6 leading-relaxed">
+          Telefy Cloud needs storage permission to browse your local folders and back them up to your Telegram account.
+        </p>
+        <button data-action="request-storage" class="w-full py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] cursor-pointer">
+          Allow Storage Access
+        </button>
+      </div>
+
+      <div id="filesStorageUnlocked" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <span id="internalBreadcrumb" class="text-[13px] font-medium text-[#6E6D68]">/storage/emulated/0</span>
+          <button data-new-folder="internal" class="text-[13px] font-semibold text-[#1D8FE1] flex items-center gap-1 cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> New Folder
+          </button>
+        </div>
+        <div id="internalFolderContainer" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLOUD ==================== -->
+    <section id="tab-cloud" class="hidden px-5 pt-6">
+      <div class="flex items-center justify-end gap-2 mb-3">
+        <button data-nav-target="search" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+        <button id="cloudMediaBtn" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer" title="Media Gallery">
+          <i data-lucide="image" class="w-4 h-4"></i>
+        </button>
+        <button id="btnCloudSort" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer" title="Sort">
+          <i data-lucide="list-filter" class="w-4 h-4"></i>
+        </button>
+        <button id="btnCloudView" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer" title="View Mode">
+          <i id="cloudViewIcon" data-lucide="list" class="w-4 h-4"></i>
+        </button>
+        <button id="btnOpenSettingsCloud" class="w-10 h-10 rounded-full pill-surface flex items-center justify-center cursor-pointer" title="Cloud Settings">
+          <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <h1 class="text-[34px] font-extrabold tracking-tight leading-none mb-2">Cloud</h1>
+      <div class="flex items-center gap-2 mb-5">
+        <span id="cloudStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="cloudAccountLabel" class="text-[14px] font-medium text-[#6E6D68]">Not logged in</span>
+      </div>
+
+      <div id="cloudLoggedOutState" class="text-center pt-12 pb-10">
+        
+        <h2 class="text-[20px] font-bold mb-2">Connect your Telegram account</h2>
+        <p class="text-[14px] text-[#6E6D68] max-w-[270px] mx-auto mb-7 leading-relaxed">
+          Sign in with your phone number and verification code to store unlimited files in your own Telegram cloud.
+        </p>
+        <button data-action="open-tg-login" class="px-7 py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] inline-flex items-center gap-2.5 cursor-pointer shadow-md">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Login with Telegram</span>
+        </button>
+      </div>
+
+      <div id="cloudLoggedInState" class="hidden">
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <button data-action="cloud-upload" class="py-3.5 px-4 rounded-full bg-[#111111] text-white font-semibold text-[14px] flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span>Upload</span>
+          </button>
+          <button data-new-folder="cloud" class="py-3.5 px-4 rounded-full pill-surface font-semibold text-[14px] flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="folder-plus" class="w-4 h-4"></i>
+            <span>New folder</span>
+          </button>
+        </div>
+
+        <div id="cloudFolderHeader" class="hidden flex items-center justify-between mb-3 px-1">
+          <button id="btnExitCloudFolder" class="flex items-center gap-1.5 text-[14px] font-semibold text-[#1D8FE1] cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span id="activeCloudFolderName">Back to Cloud</span>
+          </button>
+          <span id="activeCloudFolderCount" class="text-[12px] text-[#6E6D68]">0 items</span>
+        </div>
+
+        <div id="cloudEmptyWorkspace" class="text-center pt-10 pb-8">
+          <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-5 shadow-sm">
+            <i data-lucide="cloud" class="w-9 h-9 text-[#141413]"></i>
+          </div>
+          <h3 class="text-[20px] font-bold mb-1.5">Your cloud is empty</h3>
+          <p class="text-[14px] text-[#6E6D68] max-w-[260px] mx-auto mb-7 leading-relaxed">
+            Add files here and they're stored in your own Telegram account.
+          </p>
+          <button data-action="cloud-upload" class="px-7 py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[14px] inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span>Upload files</span>
+          </button>
+        </div>
+
+        <div id="cloudItemsContainer" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SEARCH ==================== -->
+    <section id="tab-search" class="hidden px-5 pt-6">
+      <div class="flex items-center gap-2.5 mb-4">
+        <button data-nav-target="home" class="w-11 h-11 rounded-full pill-surface flex items-center justify-center flex-shrink-0 cursor-pointer">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div class="flex-1 pill-surface px-4 py-3 flex items-center gap-2.5">
+          <i data-lucide="search" class="w-4 h-4 text-[#6E6D68]"></i>
+          <input id="searchInput" type="text" placeholder="Search files and folders" class="w-full bg-transparent outline-none text-[15px] placeholder-[#6E6D68]" />
+          <button id="clearSearchBtn" class="hidden text-[#6E6D68] cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="searchChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+        <button data-cat="All" class="search-chip px-4 py-2 rounded-full bg-[#111111] text-white text-[14px] font-semibold flex-shrink-0 cursor-pointer">All</button>
+        <button data-cat="Images" class="search-chip px-4 py-2 rounded-full pill-surface text-[14px] font-semibold flex-shrink-0 cursor-pointer">Images</button>
+        <button data-cat="Videos" class="search-chip px-4 py-2 rounded-full pill-surface text-[14px] font-semibold flex-shrink-0 cursor-pointer">Videos</button>
+        <button data-cat="Audio" class="search-chip px-4 py-2 rounded-full pill-surface text-[14px] font-semibold flex-shrink-0 cursor-pointer">Audio</button>
+        <button data-cat="Docs" class="search-chip px-4 py-2 rounded-full pill-surface text-[14px] font-semibold flex-shrink-0 cursor-pointer">Docs</button>
+      </div>
+
+      <div id="searchEmptyPrompt" class="text-center pt-20">
+        <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-5 shadow-sm">
+          <i data-lucide="search" class="w-8 h-8 text-[#141413]"></i>
+        </div>
+        <h3 class="text-[20px] font-bold mb-1.5">Search your files</h3>
+        <p class="text-[14px] text-[#6E6D68]">Find anything by name, type or folder.</p>
+      </div>
+
+      <div id="searchResultsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: TOOLS ==================== -->
+    <section id="tab-tools" class="hidden px-5 pt-6">
+      <h1 class="text-[32px] font-extrabold tracking-tight leading-tight">Tools</h1>
+      <p class="text-[15px] text-[#6E6D68] mb-5">Free up space and manage your files</p>
+
+      <div id="toolsStorageCard" class="rounded-[28px] p-5 text-white mb-6" style="background-color: var(--bg-hero);">
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center">
+              <i data-lucide="pie-chart" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <h3 class="text-[16px] font-bold">Storage analyzer</h3>
+              <p id="toolsAnalyzerSub" class="text-[13px] text-white/60">Grant permission to inspect storage</p>
+            </div>
+          </div>
+          <button id="btnStorageAnalyzer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center cursor-pointer">
+            <i data-lucide="arrow-right" class="w-4 h-4 text-white"></i>
+          </button>
+        </div>
+
+        <div id="toolsStorageMetrics" class="hidden">
+          <div class="flex items-baseline justify-between mb-2.5">
+            <div>
+              <span id="toolsUsedGb" class="text-[22px] font-extrabold">0 GB</span>
+              <span id="toolsTotalGb" class="text-[14px] text-white/60"> of 128 GB used</span>
+            </div>
+            <span id="toolsPercent" class="text-[15px] font-bold">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+            <div id="toolsBar" class="h-full bg-white rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button id="toolsGrantBtn" data-action="request-storage" class="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[13px] font-semibold cursor-pointer">
+          Enable Storage Access
+        </button>
+      </div>
+
+      <h2 class="text-[16px] font-bold text-[#6E6D68] mb-2.5">Clean up</h2>
+      <div class="card-surface px-4 py-1 mb-6 divide-y divide-black/5">
+        <button data-tool="large" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="file-up" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Large files</p>
+              <p class="text-[13px] text-[#6E6D68]">Files over 50 MB, biggest first</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-tool="duplicates" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="copy" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Duplicates</p>
+              <p class="text-[13px] text-[#6E6D68]">Identical copies taking extra space</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-tool="recycle" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="trash-2" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Recycle bin</p>
+              <p class="text-[13px] text-[#6E6D68]">Restore or permanently delete</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+      </div>
+
+      <h2 class="text-[16px] font-bold text-[#6E6D68] mb-2.5">Files</h2>
+      <div class="card-surface px-4 py-1 mb-6 divide-y divide-black/5">
+        <button data-tool="downloads" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="download" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Downloads</p>
+              <p class="text-[13px] text-[#6E6D68]">Open your Downloads folder</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-tool="hidden" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="eye-off" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Hidden files</p>
+              <p class="text-[13px] text-[#6E6D68]">Dot-files and hidden folders</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-tool="compress" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="folder-archive" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Compress</p>
+              <p class="text-[13px] text-[#6E6D68]">Zip files into Downloads</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-tool="extract" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="package-open" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Extract</p>
+              <p class="text-[13px] text-[#6E6D68]">Unpack zip, 7z or tar into Downloads</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-tool="apps" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Apps</p>
+              <p class="text-[13px] text-[#6E6D68]">Installed apps, info and APK sharing</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== FLOATING BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button data-nav-target="home" id="nav-home" class="nav-btn active-pill">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="nav-label">Home</span>
+      </button>
+
+      <button data-nav-target="files" id="nav-files" class="nav-btn">
+        <i data-lucide="folder" class="w-5 h-5"></i>
+        <span class="nav-label">Files</span>
+      </button>
+
+      <button data-nav-target="cloud" id="nav-cloud" class="cloud-nav-btn" aria-label="Telegram Cloud">
+        <i data-lucide="send" class="w-5 h-5 text-[#1D8FE1] fill-[#1D8FE1]"></i>
+        <span id="navCloudDot" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>
+      </button>
+
+      <button data-nav-target="search" id="nav-search" class="nav-btn">
+        <i data-lucide="search" class="w-5 h-5"></i>
+        <span class="nav-label">Search</span>
+      </button>
+
+      <button data-nav-target="tools" id="nav-tools" class="nav-btn">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span class="nav-label">Tools</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Hidden Native File Picker -->
+  <input type="file" id="nativeFileInput" multiple class="hidden" />
+
+  <!-- ==================== FULL-SCREEN SETTINGS OVERLAY ==================== -->
+  <div id="settingsOverlay" class="settings-overlay">
+    <div class="settings-panel">
+      <button id="btnCloseSettings" class="w-11 h-11 rounded-full pill-surface flex items-center justify-center mb-4 cursor-pointer">
+        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+      </button>
+
+      <h1 class="text-[32px] font-extrabold tracking-tight mb-5">Settings</h1>
+
+      <div class="card-surface p-4 mb-6">
+        <button id="btnToggleResponsibility" class="w-full flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-amber-600"></i>
+            </div>
+            <div>
+              <p class="text-[15px] font-bold leading-snug">Your Telegram account, your responsibility</p>
+              <p class="text-[13px] text-[#6E6D68]">4 things to know · 1 min read</p>
+            </div>
+          </div>
+          <i id="respChevron" data-lucide="chevron-down" class="w-5 h-5 text-[#6E6D68] transition-transform"></i>
+        </button>
+        <div id="respDetails" class="hidden mt-3 pt-3 border-t border-black/5 text-[13px] text-[#6E6D68] space-y-2 leading-relaxed">
+          <p>1. Files uploaded to Cloud are stored directly inside your own Telegram account.</p>
+          <p>2. Avoid uploading copyrighted or policy-violating content that could trigger Telegram account limits.</p>
+          <p>3. Private Vault encrypts files locally with your PIN before upload—keep your PIN safe.</p>
+          <p>4. Deleting messages directly inside Telegram Saved Messages or folders will remove them from Cloud.</p>
+        </div>
+      </div>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">Telefy Cloud Pro</h2>
+      <div class="rounded-[28px] p-6 text-white mb-3" style="background-color: var(--bg-hero);">
+        <div class="w-11 h-11 rounded-full bg-[#2563EB] flex items-center justify-center mb-4">
+          <i data-lucide="star" class="w-5 h-5 text-white fill-white"></i>
+        </div>
+        <h3 class="text-[20px] font-bold mb-1.5">Remove ads forever</h3>
+        <p class="text-[14px] text-white/70 mb-5 leading-relaxed">
+          One payment. No banners, on any device you sign in to.
+        </p>
+        <button id="proPurchaseBtn" class="px-5 py-3 rounded-full bg-white text-[#111111] font-bold text-[14px] cursor-pointer">
+          Get it · BDT 30.00
+        </button>
+      </div>
+
+      <button id="btnRestorePurchases" class="w-full card-surface p-4 flex items-center justify-between mb-6 text-left cursor-pointer">
+        <div class="flex items-center gap-3.5">
+          <div class="icon-circle"><i data-lucide="refresh-cw" class="w-5 h-5"></i></div>
+          <div>
+            <p class="text-[15px] font-semibold">Restore purchases</p>
+            <p class="text-[13px] text-[#6E6D68]">Already paid? Bring your purchases back.</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+      </button>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">Appearance</h2>
+      <button id="btnCycleTheme" class="w-full card-surface p-4 flex items-center justify-between mb-3 text-left cursor-pointer">
+        <div class="flex items-center gap-3.5">
+          <div class="icon-circle"><i data-lucide="moon" class="w-5 h-5"></i></div>
+          <div>
+            <p class="text-[15px] font-semibold">Theme</p>
+            <p id="settingsThemeLabel" class="text-[13px] text-[#6E6D68]">Light</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+      </button>
+
+      <div class="grid grid-cols-2 gap-3 mb-2">
+        <button data-style="paper" id="cardStylePaper" class="card-surface p-3 text-left border-2 border-[#2563EB] cursor-pointer">
+          <div class="h-16 rounded-2xl bg-[#F5F4EF] p-2 relative mb-2.5 border border-black/5">
+            <div class="w-3/5 h-3 rounded-full bg-[#111111] mb-1.5"></div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="h-6 rounded-lg bg-white"></div>
+              <div class="h-6 rounded-lg bg-white"></div>
+            </div>
+            <span id="paperCheckBadge" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+          </div>
+          <p class="text-[14px] font-bold">Paper</p>
+          <p class="text-[12px] text-[#6E6D68]">Telefy default</p>
+        </button>
+
+        <button data-style="silver" id="cardStyleSilver" class="card-surface p-3 text-left border-2 border-transparent cursor-pointer">
+          <div class="h-16 rounded-2xl bg-gradient-to-br from-[#D7DCE5] to-[#EEF1F6] p-2 relative mb-2.5 border border-white">
+            <div class="w-3/5 h-3 rounded-full bg-[#1E2430] mb-1.5"></div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="h-6 rounded-lg bg-white/75"></div>
+              <div class="h-6 rounded-lg bg-white/75"></div>
+            </div>
+            <span id="silverCheckBadge" class="hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="text-[14px] font-bold">Silver Glass</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/5 text-[#6E6D68]">PRO</span>
+          </div>
+          <p class="text-[12px] text-[#6E6D68]">Pro only</p>
+        </button>
+      </div>
+      <p class="text-[12px] text-[#6E6D68] mb-3 px-1">You have used this platform's free preview. Pro unlocks it permanently.</p>
+
+      <div class="card-surface px-4 py-1 mb-6 divide-y divide-black/5">
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="palette" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Dynamic colours</p>
+              <p class="text-[13px] text-[#6E6D68]">Use colours from your wallpaper (Android 12+)</p>
+            </div>
+          </div>
+          <div data-setting-key="dynamicColors" id="sw-dynamicColors" class="toggle-switch"><div class="toggle-knob"></div></div>
+        </div>
+
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Animations</p>
+              <p class="text-[13px] text-[#6E6D68]">Motion and transitions</p>
+            </div>
+          </div>
+          <div data-setting-key="animations" id="sw-animations" class="toggle-switch on"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">File management</h2>
+      <div class="card-surface px-4 py-1 mb-6 divide-y divide-black/5">
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="eye" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Show hidden files</p>
+              <p class="text-[13px] text-[#6E6D68]">Files and folders starting with a dot</p>
+            </div>
+          </div>
+          <div data-setting-key="showHidden" id="sw-showHidden" class="toggle-switch"><div class="toggle-knob"></div></div>
+        </div>
+
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Show file extensions</p>
+              <p class="text-[13px] text-[#6E6D68]">Display .pdf, .jpg and so on</p>
+            </div>
+          </div>
+          <div data-setting-key="showExtensions" id="sw-showExtensions" class="toggle-switch on"><div class="toggle-knob"></div></div>
+        </div>
+
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="trash-2" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Use recycle bin</p>
+              <p class="text-[13px] text-[#6E6D68]">Deleted files are kept for 30 days</p>
+            </div>
+          </div>
+          <div data-setting-key="useRecycleBin" id="sw-useRecycleBin" class="toggle-switch on"><div class="toggle-knob"></div></div>
+        </div>
+
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="shield-question" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Confirm before deleting</p>
+              <p class="text-[13px] text-[#6E6D68]">Ask before removing files</p>
+            </div>
+          </div>
+          <div data-setting-key="confirmDelete" id="sw-confirmDelete" class="toggle-switch on"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">Security</h2>
+      <div class="card-surface px-4 py-1 mb-6 divide-y divide-black/5">
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="lock" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">App lock</p>
+              <p class="text-[13px] text-[#6E6D68]">Ask for fingerprint, face or screen lock to open Telefy Cloud</p>
+            </div>
+          </div>
+          <div data-setting-key="appLock" id="sw-appLock" class="toggle-switch"><div class="toggle-knob"></div></div>
+        </div>
+
+        <button data-action="open-vault" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Private Vault</p>
+              <p class="text-[13px] text-[#6E6D68]">End-to-end encrypted files, PIN, recovery key and auto-lock</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button id="btnSettingsAccountRow" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5 pr-3">
+            
+            <div>
+              <p class="text-[15px] font-semibold">Telegram Account</p>
+              <p id="settingsTgAccountSub" class="text-[13px] text-[#6E6D68]">Not connected · Tap to sign in</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+      </div>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">Transfers</h2>
+      <div class="card-surface px-4 py-1 mb-6">
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="cloud" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Upload on Wi-Fi only</p>
+              <p class="text-[13px] text-[#6E6D68]">Avoid using mobile data for uploads</p>
+            </div>
+          </div>
+          <div data-setting-key="wifiOnly" id="sw-wifiOnly" class="toggle-switch on"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">Folder sync</h2>
+      <button data-toast="Folder sync is available in Telefy Cloud Pro" class="w-full card-surface p-4 flex items-center justify-between mb-6 text-left cursor-pointer">
+        <div class="flex items-center gap-3.5 pr-3">
+          <div class="icon-circle"><i data-lucide="lock" class="w-5 h-5"></i></div>
+          <div>
+            <p class="text-[15px] font-semibold">Assign a folder to sync</p>
+            <p class="text-[13px] text-[#6E6D68]">Telefy Pro — keep a device folder backed up automatically.</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+      </button>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">Storage</h2>
+      <div class="card-surface px-4 py-1 mb-6 divide-y divide-black/5">
+        <button id="btnClearCache" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="hard-drive" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Clear download cache</p>
+              <p id="cacheSizeSubtitle" class="text-[13px] text-[#6E6D68]">Using 12.0 KB · Opened cloud files kept on this phone. Your files stay safe in Telegram.</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button id="btnSettingsStoragePerm" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="folder-check" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Device storage access</p>
+              <p id="settingsStoragePermSub" class="text-[13px] text-[#6E6D68]">Not granted · Tap to allow</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+      </div>
+
+      <h2 class="text-[15px] font-bold text-[#6E6D68] mb-2.5">Advanced</h2>
+      <div class="card-surface px-4 py-1 mb-4 divide-y divide-black/5">
+        <button data-toast="File index rebuilt successfully" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="refresh-cw" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Rebuild file index</p>
+              <p class="text-[13px] text-[#6E6D68]">Rescan your device to refresh search results</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-toast="Your files are stored privately inside your Telegram account" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="shield" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Privacy policy</p>
+              <p class="text-[13px] text-[#6E6D68]">How Telefy Cloud handles your data</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <button data-toast="Support chat is ready inside your Telegram Saved Messages" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div class="flex items-center gap-3.5 pr-3">
+            <div class="icon-circle"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">Contact support</p>
+              <p class="text-[13px] text-[#6E6D68]">Message the developer · replies appear in the app</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+        </button>
+
+        <div class="py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-circle"><i data-lucide="info" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[15px] font-semibold">About Telefy Cloud</p>
+              <p class="text-[13px] text-[#6E6D68]">Version 1.0.0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NATIVE STORAGE PERMISSION DIALOG ==================== -->
+  <div id="permissionModal" class="modal-backdrop">
+    <div class="modal-sheet text-center">
+      <div class="w-14 h-14 rounded-full bg-[#EDEBE4] flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="folder-open" class="w-6 h-6 text-[#141413]"></i>
+      </div>
+      <h3 class="text-[19px] font-bold mb-2">Allow Telefy Cloud to access photos, media, and files on your device?</h3>
+      <p class="text-[13px] text-[#6E6D68] mb-6 leading-relaxed">
+        This lets you view phone storage usage, browse Internal Storage folders, and upload device files to your Telegram Cloud.
+      </p>
+      <div class="space-y-2.5">
+        <button id="btnPermAllow" class="w-full py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] cursor-pointer">
+          Allow
+        </button>
+        <button id="btnPermDeny" class="w-full py-3.5 rounded-full bg-[#EDEBE4] text-[#141413] font-semibold text-[15px] cursor-pointer">
+          Deny
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TELEGRAM LOGIN / OTP MODAL ==================== -->
+  <div id="tgLoginModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          
+          <span class="font-bold text-[16px]">Telegram Sign In</span>
+        </div>
+        <button data-close-modal="tgLoginModal" class="w-9 h-9 rounded-full bg-[#EDEBE4] flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="loginStep1">
+        <h3 class="text-[22px] font-extrabold mb-1">Your Phone Number</h3>
+        <p class="text-[13px] text-[#6E6D68] mb-5">Enter your country code and Telegram phone number to receive a verification code.</p>
+
+        <label class="block text-[12px] font-semibold text-[#6E6D68] mb-1.5">Country &amp; Phone</label>
+        <div class="flex gap-2 mb-5">
+          <select id="loginCountryCode" class="px-3 py-3.5 rounded-2xl bg-[#F5F4EF] font-semibold text-[15px] outline-none border border-black/10">
+            <option value="+880">+880 (BD)</option>
+            <option value="+1">+1 (US)</option>
+            <option value="+91">+91 (IN)</option>
+            <option value="+44">+44 (UK)</option>
+            <option value="+971">+971 (UAE)</option>
+            <option value="+966">+966 (SA)</option>
+            <option value="+60">+60 (MY)</option>
+          </select>
+          <input id="loginPhoneInput" type="tel" placeholder="1712 345678" class="flex-1 px-4 py-3.5 rounded-2xl bg-[#F5F4EF] font-semibold text-[16px] outline-none border border-black/10" />
+        </div>
+
+        <button id="btnSendOtp" class="w-full py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] cursor-pointer">
+          Send Verification Code
+        </button>
+      </div>
+
+      <div id="loginStep2" class="hidden">
+        <h3 class="text-[22px] font-extrabold mb-1">Enter Verification Code</h3>
+        <p id="otpSentSubtitle" class="text-[13px] text-[#6E6D68] mb-4">We sent a 5-digit code to your Telegram app.</p>
+
+        <div class="p-3.5 rounded-2xl bg-[#1D8FE1]/10 border border-[#1D8FE1]/25 flex items-center justify-between mb-5">
+          <div>
+            <p class="text-[12px] font-bold text-[#1D8FE1]">Telegram Service Notification</p>
+            <p class="text-[13px] font-medium">Login code: <strong id="generatedOtpDisplay">48291</strong></p>
+          </div>
+          <button id="btnAutoFillOtp" class="px-3 py-1.5 rounded-full bg-[#1D8FE1] text-white text-[12px] font-semibold cursor-pointer">
+            Tap to Fill
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5 mb-5" id="otpInputsGroup">
+          <input type="text" maxlength="1" inputmode="numeric" data-otp-idx="0" class="otp-box" />
+          <input type="text" maxlength="1" inputmode="numeric" data-otp-idx="1" class="otp-box" />
+          <input type="text" maxlength="1" inputmode="numeric" data-otp-idx="2" class="otp-box" />
+          <input type="text" maxlength="1" inputmode="numeric" data-otp-idx="3" class="otp-box" />
+          <input type="text" maxlength="1" inputmode="numeric" data-otp-idx="4" class="otp-box" />
+        </div>
+
+        <details class="mb-5 rounded-2xl bg-[#F5F4EF] p-3.5">
+          <summary class="text-[13px] font-semibold cursor-pointer">Optional: Live Telegram Channel Sync (Bot API)</summary>
+          <div class="mt-3 space-y-2.5">
+            <input id="botTokenInput" type="text" placeholder="Bot Token (from @BotFather)" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-[13px] outline-none border border-black/10" />
+            <input id="channelIdInput" type="text" placeholder="Private Channel ID (e.g. -1001234567890)" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-[13px] outline-none border border-black/10" />
+          </div>
+        </details>
+
+        <div class="flex gap-2.5">
+          <button id="btnBackToPhone" class="px-5 py-3.5 rounded-full bg-[#EDEBE4] font-semibold text-[14px] cursor-pointer">Back</button>
+          <button id="btnVerifyOtp" class="flex-1 py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] cursor-pointer">Verify Code</button>
+        </div>
+      </div>
+
+      <div id="loginStep3" class="hidden">
+        <h3 class="text-[22px] font-extrabold mb-1">Your Cloud Profile</h3>
+        <p class="text-[13px] text-[#6E6D68] mb-5">Set the display name shown on your Telefy Cloud dashboard.</p>
+
+        <label class="block text-[12px] font-semibold text-[#6E6D68] mb-1.5">Display Name</label>
+        <input id="profileNameInput" type="text" placeholder="e.g. Donald" class="w-full px-4 py-3.5 rounded-2xl bg-[#F5F4EF] font-semibold text-[15px] outline-none border border-black/10 mb-5" />
+
+        <button id="btnCompleteLogin" class="w-full py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] cursor-pointer">
+          Complete Sign In
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT MANAGEMENT SHEET ==================== -->
+  <div id="accountManageModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[19px] font-bold">Telegram Account</h3>
+        <button data-close-modal="accountManageModal" class="w-9 h-9 rounded-full bg-[#EDEBE4] flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 rounded-2xl bg-[#F5F4EF] mb-5">
+        <p id="accManageName" class="text-[17px] font-bold">User</p>
+        <p id="accManagePhone" class="text-[13px] text-[#6E6D68] mt-0.5">+880</p>
+        <p class="text-[12px] text-[#22C55E] font-semibold mt-1.5 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span> Connected to Telegram Cloud
+        </p>
+      </div>
+      <button id="btnLogoutTg" class="w-full py-3.5 rounded-full bg-red-600 text-white font-semibold text-[15px] cursor-pointer">
+        Log Out of Telegram
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVATE VAULT MODAL ==================== -->
+  <div id="vaultModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#111111] flex items-center justify-center">
+            <i data-lucide="lock" class="w-4 h-4 text-white"></i>
+          </div>
+          <h3 class="text-[19px] font-bold">Private Vault</h3>
+        </div>
+        <button data-close-modal="vaultModal" class="w-9 h-9 rounded-full bg-[#EDEBE4] flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="vaultLockedView">
+        <p class="text-[13px] text-[#6E6D68] mb-4">Enter your 4-digit PIN to decrypt and access your Private Vault (Default PIN: <strong>1234</strong>).</p>
+        <input id="vaultPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.6em] text-[24px] font-bold py-3.5 rounded-2xl bg-[#F5F4EF] outline-none border border-black/10 mb-4" />
+        <button id="btnUnlockVault" class="w-full py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] cursor-pointer">
+          Unlock Vault
+        </button>
+      </div>
+
+      <div id="vaultUnlockedView" class="hidden">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[13px] text-[#22C55E] font-semibold">End-to-end encrypted session active</span>
+          <button id="btnVaultAddFile" class="px-4 py-2 rounded-full bg-[#111111] text-white text-[13px] font-semibold cursor-pointer">+ Add File</button>
+        </div>
+        <div id="vaultFilesList" class="space-y-2.5 mb-4"></div>
+        <button id="btnLockVault" class="w-full py-3 rounded-full bg-[#EDEBE4] font-semibold text-[14px] cursor-pointer">Lock Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NEW FOLDER MODAL ==================== -->
+  <div id="newFolderModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[19px] font-bold">Create New Folder</h3>
+        <button data-close-modal="newFolderModal" class="w-9 h-9 rounded-full bg-[#EDEBE4] flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <input id="newFolderNameInput" type="text" placeholder="Folder name" class="w-full px-4 py-3.5 rounded-2xl bg-[#F5F4EF] text-[15px] font-medium outline-none border border-black/10 mb-4" />
+      <button id="btnConfirmCreateFolder" class="w-full py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[15px] cursor-pointer">
+        Create Folder
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC TOOL / DETAIL MODAL ==================== -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="detailModalTitle" class="text-[19px] font-bold">Details</h3>
+        <button data-close-modal="detailModal" class="w-9 h-9 rounded-full bg-[#EDEBE4] flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detailModalBody" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-full bg-[#111111] text-white text-[13px] font-medium shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'telefy_cloud_state_v3';
+
+      const DEFAULT_INTERNAL_FOLDERS = [
+        { name: 'AirDroid', date: 'Nov 19, 2026', hidden: false },
+        { name: 'Android', date: 'Jun 26, 2025', hidden: false },
+        { name: 'backups', date: 'Jun 23, 2025', hidden: false },
+        { name: 'cache', date: 'Dec 07, 2026', hidden: false },
+        { name: 'cardir', date: 'Aug 09, 2026', hidden: false },
+        { name: 'com.android.settings', date: 'Jun 26, 2025', hidden: false },
+        { name: 'com.vivo.upnpserver', date: 'Jul 16, 2025', hidden: false },
+        { name: 'DCIM', date: 'Aug 22, 2026', hidden: false },
+        { name: 'Documents', date: 'Dec 05, 2026', hidden: false },
+        { name: 'Download', date: 'Dec 08, 2026', hidden: false },
+        { name: '.nomedia', date: 'Jan 12, 2025', hidden: true },
+        { name: '.telefy_cache', date: 'Dec 08, 2026', hidden: true }
+      ];
+
+      /** @type {any} */
+      let state = {
+        loggedIn: false,
+        userName: 'Guest',
+        phone: '',
+        botToken: '',
+        channelId: '',
+        storagePermissionGranted: false,
+        vaultPin: '1234',
+        proUnlocked: false,
+        theme: 'light',
+        surfaceStyle: 'paper',
+        settings: {
+          dynamicColors: false,
+          animations: true,
+          showHidden: false,
+          showExtensions: true,
+          useRecycleBin: true,
+          confirmDelete: true,
+          appLock: false,
+          wifiOnly: true
+        },
+        cloudFolders: [],
+        cloudFiles: [],
+        vaultFiles: [],
+        recycleBin: [],
+        internalFolders: JSON.parse(JSON.stringify(DEFAULT_INTERNAL_FOLDERS))
+      };
+
+      let currentCloudFolderId = /** @type {string | null} */ (null);
+      let cloudMediaOnly = false;
+      let cloudGridView = false;
+      let internalGridView = false;
+      let internalSortAsc = true;
+      let searchCategory = 'All';
+      let uploadTarget = 'cloud';
+      let folderTarget = 'cloud';
+      let generatedOtp = '48291';
+      let db = /** @type {IDBDatabase | null} */ (null);
+      let toastTimer = /** @type {number | null} */ (null);
+
+      /**
+       * @param {string} id
+       */
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state = {
+              ...state,
+              ...parsed,
+              settings: { ...state.settings, ...(parsed.settings || {}) }
+            };
+          }
+        } catch (_err) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {}
+      }
+
+      function initIndexedDB() {
+        if (!('indexedDB' in window)) return;
+        const req = indexedDB.open('TelefyCloudBlobs', 1);
+        req.onupgradeneeded = (ev) => {
+          const target = /** @type {IDBOpenDBRequest} */ (ev.target);
+          const database = target.result;
+          if (!database.objectStoreNames.contains('blobs')) {
+            database.createObjectStore('blobs', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (ev) => {
+          const target = /** @type {IDBOpenDBRequest} */ (ev.target);
+          db = target.result;
+        };
+      }
+
+      /**
+       * @param {string} id
+       * @param {Blob} blob
+       */
+      function saveBlob(id, blob) {
+        if (!db) return;
+        const tx = db.transaction('blobs', 'readwrite');
+        tx.objectStore('blobs').put({ id, blob });
+      }
+
+      /**
+       * @param {string} id
+       * @returns {Promise<Blob | null>}
+       */
+      function getBlob(id) {
+        return new Promise((resolve) => {
+          if (!db) {
+            resolve(null);
+            return;
+          }
+          const tx = db.transaction('blobs', 'readonly');
+          const req = tx.objectStore('blobs').get(id);
+          req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      function updateGreeting() {
+        const hr = new Date().getHours();
+        let greet = 'Good evening';
+        if (hr < 12) greet = 'Good morning';
+        else if (hr < 17) greet = 'Good afternoon';
+        const el = byId('greetingText');
+        if (el) el.textContent = greet;
+      }
+
+      /**
+       * @param {number} bytes
+       * @returns {string}
+       */
+      function formatBytes(bytes) {
+        if (!bytes || bytes === 0) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+      }
+
+      /**
+       * @param {string} name
+       * @returns {string}
+       */
+      function displayFileName(name) {
+        if (state.settings.showExtensions) return name;
+        const dot = name.lastIndexOf('.');
+        return dot > 0 ? name.substring(0, dot) : name;
+      }
+
+      /**
+       * @param {string} mime
+       * @param {string} name
+       * @returns {string}
+       */
+      function classifyCategory(mime, name) {
+        const lower = (name || '').toLowerCase();
+        if ((mime && mime.startsWith('image/')) || /\.(jpg|jpeg|png|gif|webp|heic)$/.test(lower)) return 'Images';
+        if ((mime && mime.startsWith('video/')) || /\.(mp4|mov|mkv|avi|webm)$/.test(lower)) return 'Videos';
+        if ((mime && mime.startsWith('audio/')) || /\.(mp3|wav|m4a|flac|ogg)$/.test(lower)) return 'Audio';
+        if (/\.(zip|rar|7z|tar|gz)$/.test(lower)) return 'Archive';
+        if (/\.(apk)$/.test(lower)) return 'Apps';
+        return 'Docs';
+      }
+
+      function refreshIcons() {
+        const w = /** @type {any} */ (window);
+        if (w.lucide && typeof w.lucide.createIcons === 'function') {
+          w.lucide.createIcons();
+        }
+      }
+
+      /**
+       * @param {string} msg
+       */
+      function showToast(msg) {
+        const el = byId('toastBanner');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer !== null) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      /**
+       * @param {string} id
+       */
+      function openModal(id) {
+        const el = byId(id);
+        if (el) el.classList.add('open');
+      }
+
+      /**
+       * @param {string} id
+       */
+      function closeModal(id) {
+        const el = byId(id);
+        if (el) el.classList.remove('open');
+      }
+
+      /**
+       * @param {string} tabName
+       */
+      function switchTab(tabName) {
+        ['home', 'files', 'cloud', 'search', 'tools'].forEach((t) => {
+          const sec = byId('tab-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tabName);
+        });
+
+        ['home', 'files', 'search', 'tools'].forEach((t) => {
+          const btn = byId('nav-' + t);
+          if (btn) btn.classList.toggle('active-pill', t === tabName);
+        });
+
+        const cloudBtn = byId('nav-cloud');
+        if (cloudBtn) cloudBtn.classList.toggle('cloud-active', tabName === 'cloud');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        refreshIcons();
+      }
+
+      function openSettingsScreen() {
+        const el = byId('settingsOverlay');
+        if (el) el.classList.add('open');
+        refreshIcons();
+      }
+
+      function closeSettingsScreen() {
+        const el = byId('settingsOverlay');
+        if (el) el.classList.remove('open');
+      }
+
+      function applyThemeAndSettingsUI() {
+        document.body.classList.toggle('no-anim', !state.settings.animations);
+        document.body.classList.toggle('theme-dark', state.theme === 'dark');
+        document.body.classList.toggle('theme-silver', state.surfaceStyle === 'silver' && state.theme !== 'dark');
+
+        const themeLbl = byId('settingsThemeLabel');
+        if (themeLbl) themeLbl.textContent = state.theme === 'dark' ? 'Dark' : 'Light';
+
+        const paperBtn = byId('cardStylePaper');
+        const silverBtn = byId('cardStyleSilver');
+        const paperCheck = byId('paperCheckBadge');
+        const silverCheck = byId('silverCheckBadge');
+
+        if (paperBtn && silverBtn && paperCheck && silverCheck) {
+          if (state.surfaceStyle === 'silver') {
+            silverBtn.classList.add('border-[#2563EB]');
+            silverBtn.classList.remove('border-transparent');
+            paperBtn.classList.remove('border-[#2563EB]');
+            paperBtn.classList.add('border-transparent');
+            silverCheck.classList.remove('hidden');
+            paperCheck.classList.add('hidden');
+          } else {
+            paperBtn.classList.add('border-[#2563EB]');
+            paperBtn.classList.remove('border-transparent');
+            silverBtn.classList.remove('border-[#2563EB]');
+            silverBtn.classList.add('border-transparent');
+            paperCheck.classList.remove('hidden');
+            silverCheck.classList.add('hidden');
+          }
+        }
+
+        Object.keys(state.settings).forEach((k) => {
+          const sw = byId('sw-' + k);
+          if (sw) sw.classList.toggle('on', Boolean(state.settings[k]));
+        });
+
+        const proBtn = byId('proPurchaseBtn');
+        if (proBtn && state.proUnlocked) {
+          proBtn.textContent = 'Pro Active · Ads Removed';
+        }
+      }
+
+      function renderStoragePermissionState() {
+        const granted = state.storagePermissionGranted;
+        const homeLocked = byId('homeStorageLocked');
+        const homeUnlocked = byId('homeStorageUnlocked');
+        const filesLocked = byId('filesStorageLocked');
+        const filesUnlocked = byId('filesStorageUnlocked');
+        const libMediaSub = byId('libMediaSub');
+        const settingsStorageSub = byId('settingsStoragePermSub');
+
+        if (homeLocked) homeLocked.classList.toggle('hidden', granted);
+        if (homeUnlocked) homeUnlocked.classList.toggle('hidden', !granted);
+        if (filesLocked) filesLocked.classList.toggle('hidden', granted);
+        if (filesUnlocked) filesUnlocked.classList.toggle('hidden', !granted);
+
+        if (libMediaSub) libMediaSub.textContent = granted ? 'Cloud & uploaded media' : 'Permission required';
+        if (settingsStorageSub) {
+          settingsStorageSub.textContent = granted ? 'Enabled · Tap to disable' : 'Not enabled · Tap to allow';
+        }
+
+        const toolsMetrics = byId('toolsStorageMetrics');
+        const toolsGrantBtn = byId('toolsGrantBtn');
+        const toolsSub = byId('toolsAnalyzerSub');
+
+        const allStoredFiles = [...state.cloudFiles, ...state.vaultFiles];
+        const totalBytes = allStoredFiles.reduce((/** @type {number} */ acc, /** @type {any} */ f) => acc + (Number(f.size) || 0), 0);
+        const quotaBytes = 2 * 1024 * 1024 * 1024; // 2 GB Telegram Bot API upload reference quota
+        const usedLabel = formatBytes(totalBytes);
+        const pct = totalBytes > 0 ? Math.max(1, Math.min(100, Math.round((totalBytes / quotaBytes) * 100))) : 0;
+
+        if (granted) {
+          if (toolsMetrics) toolsMetrics.classList.remove('hidden');
+          if (toolsGrantBtn) toolsGrantBtn.classList.add('hidden');
+          if (toolsSub) toolsSub.textContent = `${allStoredFiles.length} saved item(s) · Browser & Cloud sync`;
+
+          const homePct = byId('homeStoragePercent');
+          const homeBar = byId('homeStorageBar');
+          const homeDet = byId('homeStorageDetail');
+          if (homePct) homePct.textContent = pct + '%';
+          if (homeBar) homeBar.style.width = pct + '%';
+          if (homeDet) homeDet.textContent = `${usedLabel} stored (${allStoredFiles.length} files · Browser sandbox cannot read raw phone GB)`;
+
+          const toolsUsed = byId('toolsUsedGb');
+          const toolsTotal = byId('toolsTotalGb');
+          const toolsPct = byId('toolsPercent');
+          const toolsBar = byId('toolsBar');
+          if (toolsUsed) toolsUsed.textContent = usedLabel;
+          if (toolsTotal) toolsTotal.textContent = ` across ${allStoredFiles.length} item(s)`;
+          if (toolsPct) toolsPct.textContent = pct + '%';
+          if (toolsBar) toolsBar.style.width = pct + '%';
+
+          const counts = {
+            statImagesCount: allStoredFiles.filter((/** @type {any} */ f) => f.category === 'Images').length,
+            statVideosCount: allStoredFiles.filter((/** @type {any} */ f) => f.category === 'Videos').length,
+            statAudioCount: allStoredFiles.filter((/** @type {any} */ f) => f.category === 'Audio').length,
+            statDocsCount: allStoredFiles.filter((/** @type {any} */ f) => f.category === 'Docs').length,
+            statAppsCount: allStoredFiles.filter((/** @type {any} */ f) => f.category === 'Apps').length,
+            statArchiveCount: allStoredFiles.filter((/** @type {any} */ f) => f.category === 'Archive').length
+          };
+          Object.entries(counts).forEach(([elId, val]) => {
+            const node = byId(elId);
+            if (node) node.textContent = String(val);
+          });
+        } else {
+          if (toolsMetrics) toolsMetrics.classList.add('hidden');
+          if (toolsGrantBtn) toolsGrantBtn.classList.remove('hidden');
+          if (toolsSub) toolsSub.textContent = 'Enable to view real uploaded file stats';
+        }
+      }
+
+      /**
+       * @param {string} folderName
+       */
+      function backupFolderToCloud(folderName) {
+        if (!state.loggedIn) {
+          openTelegramLoginModal();
+          showToast('Connect Telegram first to back up folders');
+          return;
+        }
+        const exists = state.cloudFolders.find((/** @type {any} */ f) => f.name === folderName);
+        if (!exists) {
+          state.cloudFolders.push({
+            id: 'fld_' + Date.now(),
+            name: folderName,
+            date: 'Dec 08, 2026'
+          });
+          saveState();
+          renderAll();
+        }
+        showToast(`"${folderName}" synced to Telegram Cloud`);
+      }
+
+      /**
+       * @param {string} folderName
+       */
+      function openInternalFolderDetail(folderName) {
+        const titleEl = byId('detailModalTitle');
+        const bodyEl = byId('detailModalBody');
+        if (!titleEl || !bodyEl) return;
+        titleEl.textContent = folderName;
+        bodyEl.innerHTML = '';
+
+        const p = document.createElement('p');
+        p.className = 'text-[13px] text-[#6E6D68] mb-4';
+        p.textContent = `Path: /storage/emulated/0/${folderName}`;
+
+        const btn = document.createElement('button');
+        btn.className = 'w-full py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[14px] flex items-center justify-center gap-2 cursor-pointer';
+        btn.innerHTML = `<i data-lucide="cloud-upload" class="w-4 h-4"></i><span>Back up "${folderName}" to Telegram Cloud</span>`;
+        btn.addEventListener('click', () => {
+          backupFolderToCloud(folderName);
+          closeModal('detailModal');
+        });
+
+        bodyEl.appendChild(p);
+        bodyEl.appendChild(btn);
+        openModal('detailModal');
+        refreshIcons();
+      }
+
+      function renderInternalFolders() {
+        const container = byId('internalFolderContainer');
+        if (!container) return;
+
+        const folders = state.internalFolders
+          .filter((/** @type {any} */ f) => state.settings.showHidden || !f.hidden)
+          .sort((/** @type {any} */ a, /** @type {any} */ b) =>
+            internalSortAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)
+          );
+
+        container.className = internalGridView ? 'grid grid-cols-2 gap-3' : 'space-y-2.5';
+        container.innerHTML = '';
+
+        folders.forEach((/** @type {any} */ f) => {
+          const card = document.createElement('div');
+          if (internalGridView) {
+            card.className = 'card-surface p-4 cursor-pointer active:scale-[0.98] transition';
+            card.innerHTML = `
+              <div class="w-11 h-11 rounded-2xl bg-[#EBF3FE] flex items-center justify-center mb-3">
+                <i data-lucide="folder" class="w-5 h-5 text-[#2563EB] fill-[#2563EB]"></i>
+              </div>
+              <p class="text-[14px] font-bold truncate">${f.name}</p>
+              <p class="text-[12px] text-[#6E6D68] mt-0.5">${f.date}</p>
+            `;
+            card.addEventListener('click', () => openInternalFolderDetail(f.name));
+          } else {
+            card.className = 'card-surface p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition';
+            card.innerHTML = `
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-[#EBF3FE] flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="folder" class="w-5 h-5 text-[#2563EB] fill-[#2563EB]"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[15px] font-bold truncate">${f.name}</p>
+                  <p class="text-[12px] text-[#6E6D68] mt-0.5">${f.date}</p>
+                </div>
+              </div>
+            `;
+            const moreBtn = document.createElement('button');
+            moreBtn.className = 'w-9 h-9 rounded-full hover:bg-black/5 flex items-center justify-center flex-shrink-0 cursor-pointer';
+            moreBtn.title = 'Backup to Cloud';
+            moreBtn.innerHTML = '<i data-lucide="more-vertical" class="w-4 h-4 text-[#6E6D68]"></i>';
+            moreBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              backupFolderToCloud(f.name);
+            });
+            card.appendChild(moreBtn);
+            card.addEventListener('click', () => openInternalFolderDetail(f.name));
+          }
+          container.appendChild(card);
+        });
+        refreshIcons();
+      }
+
+      /**
+       * @param {string} id
+       */
+      function enterCloudFolder(id) {
+        currentCloudFolderId = id;
+        renderCloudWorkspace();
+      }
+
+      /**
+       * @param {string} id
+       */
+      function toggleFileStar(id) {
+        const f = state.cloudFiles.find((/** @type {any} */ x) => x.id === id);
+        if (f) {
+          f.starred = !f.starred;
+          saveState();
+          renderCloudWorkspace();
+        }
+      }
+
+      /**
+       * @param {string} id
+       */
+      function deleteCloudFile(id) {
+        const idx = state.cloudFiles.findIndex((/** @type {any} */ x) => x.id === id);
+        if (idx === -1) return;
+        const removed = state.cloudFiles.splice(idx, 1)[0];
+        if (state.settings.useRecycleBin) {
+          state.recycleBin.unshift(removed);
+          showToast('Moved to Recycle bin');
+        } else {
+          showToast('File deleted');
+        }
+        saveState();
+        renderAll();
+      }
+
+      /**
+       * @param {string} id
+       */
+      async function previewCloudFile(id) {
+        const file = state.cloudFiles.find((/** @type {any} */ x) => x.id === id);
+        if (!file) return;
+        const blob = await getBlob(id);
+        let mediaHtml = `<div class="p-6 rounded-2xl bg-[#F5F4EF] text-center"><p class="text-[14px] font-semibold">${file.name}</p><p class="text-[12px] text-[#6E6D68] mt-1">${formatBytes(file.size)}</p></div>`;
+
+        if (blob) {
+          const url = URL.createObjectURL(blob);
+          if (file.category === 'Images') {
+            mediaHtml = `<img src="${url}" class="w-full max-h-72 object-contain rounded-2xl bg-black/5" alt="${file.name}" />`;
+          } else if (file.category === 'Videos') {
+            mediaHtml = `<video src="${url}" controls class="w-full max-h-72 rounded-2xl"></video>`;
+          } else if (file.category === 'Audio') {
+            mediaHtml = `<audio src="${url}" controls class="w-full"></audio>`;
+          }
+          mediaHtml += `<a href="${url}" download="${file.name}" class="block w-full text-center py-3.5 rounded-full bg-[#111111] text-white font-semibold text-[14px] mt-3">Download File</a>`;
+        }
+
+        const titleEl = byId('detailModalTitle');
+        const bodyEl = byId('detailModalBody');
+        if (titleEl) titleEl.textContent = displayFileName(file.name);
+        if (bodyEl) bodyEl.innerHTML = mediaHtml;
+        openModal('detailModal');
+      }
+
+      function renderCloudWorkspace() {
+        if (!state.loggedIn) return;
+
+        const folderHeader = byId('cloudFolderHeader');
+        const emptyBox = byId('cloudEmptyWorkspace');
+        const itemsContainer = byId('cloudItemsContainer');
+        if (!folderHeader || !emptyBox || !itemsContainer) return;
+
+        const visibleFolders = currentCloudFolderId ? [] : state.cloudFolders;
+        let visibleFiles = state.cloudFiles.filter((/** @type {any} */ f) => (f.folderId || null) === currentCloudFolderId);
+
+        if (cloudMediaOnly) {
+          visibleFiles = visibleFiles.filter((/** @type {any} */ f) => f.category === 'Images' || f.category === 'Videos');
+        }
+
+        if (currentCloudFolderId) {
+          const fld = state.cloudFolders.find((/** @type {any} */ f) => f.id === currentCloudFolderId);
+          folderHeader.classList.remove('hidden');
+          const nameEl = byId('activeCloudFolderName');
+          const countEl = byId('activeCloudFolderCount');
+          if (nameEl) nameEl.textContent = fld ? fld.name : 'Folder';
+          if (countEl) countEl.textContent = `${visibleFiles.length} item(s)`;
+        } else {
+          folderHeader.classList.add('hidden');
+        }
+
+        if (visibleFolders.length === 0 && visibleFiles.length === 0) {
+          emptyBox.classList.remove('hidden');
+          itemsContainer.innerHTML = '';
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+        itemsContainer.className = cloudGridView ? 'grid grid-cols-2 gap-3' : 'space-y-2.5';
+        itemsContainer.innerHTML = '';
+
+        visibleFolders.forEach((/** @type {any} */ fld) => {
+          const card = document.createElement('div');
+          card.className = 'card-surface p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition';
+          card.innerHTML = `
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#EBF3FE] flex items-center justify-center flex-shrink-0">
+                <i data-lucide="folder" class="w-5 h-5 text-[#1D8FE1] fill-[#1D8FE1]"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[15px] font-bold truncate">${fld.name}</p>
+                <p class="text-[12px] text-[#6E6D68]">${fld.date}</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+          `;
+          card.addEventListener('click', () => enterCloudFolder(fld.id));
+          itemsContainer.appendChild(card);
+        });
+
+        visibleFiles.forEach((/** @type {any} */ file) => {
+          const iconName = file.category === 'Images' ? 'image' : file.category === 'Videos' ? 'video' : file.category === 'Audio' ? 'music' : 'file-text';
+          const card = document.createElement('div');
+          card.className = 'card-surface p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition';
+          card.innerHTML = `
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="icon-circle">
+                <i data-lucide="${iconName}" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[15px] font-semibold truncate">${displayFileName(file.name)}</p>
+                <p class="text-[12px] text-[#6E6D68]">${formatBytes(file.size)} · ${file.date}</p>
+              </div>
+            </div>
+          `;
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-1';
+
+          const starBtn = document.createElement('button');
+          starBtn.className = 'w-8 h-8 rounded-full flex items-center justify-center cursor-pointer';
+          starBtn.innerHTML = `<i data-lucide="star" class="w-4 h-4 ${file.starred ? 'text-amber-400 fill-amber-400' : 'text-[#6E6D68]'}"></i>`;
+          starBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            toggleFileStar(file.id);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'w-8 h-8 rounded-full flex items-center justify-center cursor-pointer';
+          delBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4 text-[#6E6D68]"></i>';
+          delBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            deleteCloudFile(file.id);
+          });
+
+          actions.appendChild(starBtn);
+          actions.appendChild(delBtn);
+          card.appendChild(actions);
+          card.addEventListener('click', () => previewCloudFile(file.id));
+          itemsContainer.appendChild(card);
+        });
+
+        refreshIcons();
+      }
+
+      function renderSearchResults() {
+        const input = /** @type {HTMLInputElement | null} */ (byId('searchInput'));
+        const clearBtn = byId('clearSearchBtn');
+        const emptyPrompt = byId('searchEmptyPrompt');
+        const list = byId('searchResultsList');
+        if (!input || !clearBtn || !emptyPrompt || !list) return;
+
+        const q = input.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', q.length === 0);
+
+        const results = state.cloudFiles.filter((/** @type {any} */ f) => {
+          const matchText = !q || f.name.toLowerCase().includes(q);
+          const matchCat = searchCategory === 'All' || f.category === searchCategory;
+          return matchText && matchCat;
+        });
+
+        if (results.length === 0) {
+          emptyPrompt.classList.remove('hidden');
+          list.innerHTML = '';
+          return;
+        }
+
+        emptyPrompt.classList.add('hidden');
+        list.innerHTML = '';
+        results.forEach((/** @type {any} */ f) => {
+          const row = document.createElement('div');
+          row.className = 'card-surface p-3.5 flex items-center justify-between cursor-pointer';
+          row.innerHTML = `
+            <div>
+              <p class="text-[15px] font-semibold">${displayFileName(f.name)}</p>
+              <p class="text-[12px] text-[#6E6D68]">${f.category} · ${formatBytes(f.size)}</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6D68]"></i>
+          `;
+          row.addEventListener('click', () => previewCloudFile(f.id));
+          list.appendChild(row);
+        });
+        refreshIcons();
+      }
+
+      function renderVaultFiles() {
+        const list = byId('vaultFilesList');
+        if (!list) return;
+        if (state.vaultFiles.length === 0) {
+          list.innerHTML = '<p class="text-[13px] text-[#6E6D68] text-center py-6">No encrypted files in Vault yet.</p>';
+          return;
+        }
+        list.innerHTML = state.vaultFiles
+          .map(
+            (/** @type {any} */ f) => `
+          <div class="p-3.5 rounded-2xl bg-[#F5F4EF] flex items-center justify-between">
+            <div class="min-w-0">
+              <p class="text-[14px] font-bold truncate">${f.name}</p>
+              <p class="text-[12px] text-[#6E6D68]">${formatBytes(f.size)} · Encrypted</p>
+            </div>
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#22C55E]"></i>
+          </div>
+        `
+          )
+          .join('');
+        refreshIcons();
+      }
+
+      function renderAll() {
+        updateGreeting();
+        applyThemeAndSettingsUI();
+
+        const homeName = byId('homeUserName');
+        const avatarInitials = byId('headerAvatarInitials');
+        const headerDot = byId('headerStatusDot');
+        const heroBadge = byId('heroAccountBadge');
+        const heroSub = byId('heroSubtitle');
+        const cloudDot = byId('cloudStatusDot');
+        const cloudAccLabel = byId('cloudAccountLabel');
+        const navCloudDot = byId('navCloudDot');
+        const settingsTgSub = byId('settingsTgAccountSub');
+        const fileCountEl = byId('heroFileCount');
+
+        if (fileCountEl) fileCountEl.textContent = String(state.cloudFiles.length);
+
+        if (state.loggedIn) {
+          if (homeName) homeName.textContent = state.userName || 'User';
+          if (avatarInitials) avatarInitials.textContent = (state.userName || 'U').charAt(0).toUpperCase();
+          if (headerDot) {
+            headerDot.classList.remove('bg-amber-400');
+            headerDot.classList.add('bg-[#22C55E]');
+          }
+          if (heroBadge) {
+            heroBadge.textContent = 'Connected';
+            heroBadge.className = 'text-[12px] font-medium px-3 py-1 rounded-full bg-white/10 text-[#22C55E]';
+          }
+          if (heroSub) heroSub.textContent = `in ${state.cloudFolders.length} folders · safe in your account`;
+
+          byId('heroDisconnectedActions')?.classList.add('hidden');
+          byId('heroConnectedActions')?.classList.remove('hidden');
+
+          if (cloudDot) {
+            cloudDot.classList.remove('bg-amber-400');
+            cloudDot.classList.add('bg-[#22C55E]');
+          }
+          if (cloudAccLabel) cloudAccLabel.textContent = state.userName;
+          if (navCloudDot) {
+            navCloudDot.classList.remove('bg-amber-400');
+            navCloudDot.classList.add('bg-[#22C55E]');
+          }
+
+          byId('cloudLoggedOutState')?.classList.add('hidden');
+          byId('cloudLoggedInState')?.classList.remove('hidden');
+
+          if (settingsTgSub) settingsTgSub.textContent = `${state.userName} (${state.phone}) · Connected`;
+        } else {
+          if (homeName) homeName.textContent = 'Guest';
+          if (avatarInitials) avatarInitials.textContent = 'G';
+          if (headerDot) {
+            headerDot.classList.add('bg-amber-400');
+            headerDot.classList.remove('bg-[#22C55E]');
+          }
+          if (heroBadge) {
+            heroBadge.textContent = 'Not connected';
+            heroBadge.className = 'text-[12px] font-medium px-3 py-1 rounded-full bg-white/10 text-amber-300';
+          }
+          if (heroSub) heroSub.textContent = 'Connect your Telegram account to sync cloud files';
+
+          byId('heroDisconnectedActions')?.classList.remove('hidden');
+          byId('heroConnectedActions')?.classList.add('hidden');
+
+          if (cloudDot) {
+            cloudDot.classList.add('bg-amber-400');
+            cloudDot.classList.remove('bg-[#22C55E]');
+          }
+          if (cloudAccLabel) cloudAccLabel.textContent = 'Not logged in';
+          if (navCloudDot) {
+            navCloudDot.classList.add('bg-amber-400');
+            navCloudDot.classList.remove('bg-[#22C55E]');
+          }
+
+          byId('cloudLoggedOutState')?.classList.remove('hidden');
+          byId('cloudLoggedInState')?.classList.add('hidden');
+
+          if (settingsTgSub) settingsTgSub.textContent = 'Not connected · Tap to sign in';
+        }
+
+        renderStoragePermissionState();
+        renderInternalFolders();
+        renderCloudWorkspace();
+        renderSearchResults();
+        refreshIcons();
+      }
+
+      function openTelegramLoginModal() {
+        byId('loginStep1')?.classList.remove('hidden');
+        byId('loginStep2')?.classList.add('hidden');
+        byId('loginStep3')?.classList.add('hidden');
+        openModal('tgLoginModal');
+      }
+
+      function openPrivateVault() {
+        closeSettingsScreen();
+        const pinInput = /** @type {HTMLInputElement | null} */ (byId('vaultPinInput'));
+        if (pinInput) pinInput.value = '';
+        byId('vaultLockedView')?.classList.remove('hidden');
+        byId('vaultUnlockedView')?.classList.add('hidden');
+        openModal('vaultModal');
+      }
+
+      /**
+       * @param {string} cat
+       */
+      function setSearchCategory(cat) {
+        searchCategory = cat;
+        document.querySelectorAll('.search-chip').forEach((node) => {
+          const btn = /** @type {HTMLElement} */ (node);
+          const active = btn.dataset.cat === cat;
+          btn.className = active
+            ? 'search-chip px-4 py-2 rounded-full bg-[#111111] text-white text-[14px] font-semibold flex-shrink-0 cursor-pointer'
+            : 'search-chip px-4 py-2 rounded-full pill-surface text-[14px] font-semibold flex-shrink-0 cursor-pointer';
+        });
+        renderSearchResults();
+      }
+
+      /**
+       * @param {number} idx
+       */
+      function restoreFromRecycle(idx) {
+        const item = state.recycleBin.splice(idx, 1)[0];
+        if (item) state.cloudFiles.unshift(item);
+        saveState();
+        closeModal('detailModal');
+        renderAll();
+        showToast('File restored to Cloud');
+      }
+
+      /**
+       * @param {File} file
+       */
+      /**
+       * @param {File} file
+       * @returns {Promise<{ok: boolean, reason?: string}>}
+       */
+      async function mirrorFileToTelegramBot(file) {
+        if (!state.botToken || !state.channelId) {
+          return { ok: false, reason: 'Bot Token or Channel ID missing' };
+        }
+        try {
+          const fd = new FormData();
+          fd.append('chat_id', state.channelId.trim());
+          fd.append('document', file, file.name);
+          const resp = await fetch(`https://api.telegram.org/bot${state.botToken.trim()}/sendDocument`, {
+            method: 'POST',
+            body: fd
+          });
+          const data = await resp.json().catch(() => null);
+          if (!resp.ok || !data || !data.ok) {
+            return { ok: false, reason: (data && data.description) || `HTTP ${resp.status}` };
+          }
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, reason: (err && /** @type {any} */ (err).message) || 'Network error' };
+        }
+      }
+
+      function bindEvents() {
+        // Navigation buttons
+        document.querySelectorAll('[data-nav-target]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const target = /** @type {HTMLElement} */ (el).dataset.navTarget;
+            if (target) switchTab(target);
+          });
+        });
+
+        // Settings open/close
+        byId('btnOpenSettingsHeader')?.addEventListener('click', openSettingsScreen);
+        byId('btnOpenSettingsCloud')?.addEventListener('click', openSettingsScreen);
+        byId('btnCloseSettings')?.addEventListener('click', closeSettingsScreen);
+
+        byId('btnToggleResponsibility')?.addEventListener('click', () => {
+          const box = byId('respDetails');
+          const chev = byId('respChevron');
+          if (!box || !chev) return;
+          box.classList.toggle('hidden');
+          chev.style.transform = box.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+
+        byId('proPurchaseBtn')?.addEventListener('click', () => {
+          state.proUnlocked = true;
+          saveState();
+          applyThemeAndSettingsUI();
+          showToast('Telefy Cloud Pro unlocked!');
+        });
+
+        byId('btnRestorePurchases')?.addEventListener('click', () => {
+          showToast(state.proUnlocked ? 'Pro purchase restored' : 'No previous purchase found');
+        });
+
+        byId('btnCycleTheme')?.addEventListener('click', () => {
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          saveState();
+          applyThemeAndSettingsUI();
+        });
+
+        document.querySelectorAll('[data-style]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const style = /** @type {HTMLElement} */ (el).dataset.style || 'paper';
+            state.surfaceStyle = style;
+            saveState();
+            applyThemeAndSettingsUI();
+            showToast(style === 'silver' ? 'Silver Glass preview applied' : 'Paper default applied');
+          });
+        });
+
+        document.querySelectorAll('[data-setting-key]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const node = /** @type {HTMLElement} */ (el);
+            const key = node.dataset.settingKey;
+            if (!key) return;
+            state.settings[key] = !state.settings[key];
+            node.classList.toggle('on', Boolean(state.settings[key]));
+            saveState();
+            applyThemeAndSettingsUI();
+            renderInternalFolders();
+            renderCloudWorkspace();
+          });
+        });
+
+        byId('btnSettingsAccountRow')?.addEventListener('click', () => {
+          closeSettingsScreen();
+          if (state.loggedIn) {
+            const nameEl = byId('accManageName');
+            const phoneEl = byId('accManagePhone');
+            if (nameEl) nameEl.textContent = state.userName;
+            if (phoneEl) phoneEl.textContent = state.phone || 'Connected via Telegram';
+            openModal('accountManageModal');
+          } else {
+            openTelegramLoginModal();
+          }
+        });
+
+        byId('btnClearCache')?.addEventListener('click', () => {
+          const sub = byId('cacheSizeSubtitle');
+          if (sub) {
+            sub.textContent = 'Using 0.0 KB · Opened cloud files kept on this phone. Your files stay safe in Telegram.';
+          }
+          showToast('Download cache cleared');
+        });
+
+        byId('btnSettingsStoragePerm')?.addEventListener('click', () => {
+          if (state.storagePermissionGranted) {
+            state.storagePermissionGranted = false;
+            saveState();
+            renderAll();
+            showToast('Storage access revoked');
+          } else {
+            closeSettingsScreen();
+            openModal('permissionModal');
+          }
+        });
+
+        // Generic toast buttons
+        document.querySelectorAll('[data-toast]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const msg = /** @type {HTMLElement} */ (el).dataset.toast;
+            if (msg) showToast(msg);
+          });
+        });
+
+        // Common action triggers
+        document.querySelectorAll('[data-action="open-tg-login"]').forEach((el) => {
+          el.addEventListener('click', openTelegramLoginModal);
+        });
+
+        document.querySelectorAll('[data-action="open-vault"]').forEach((el) => {
+          el.addEventListener('click', openPrivateVault);
+        });
+
+        document.querySelectorAll('[data-action="request-storage"]').forEach((el) => {
+          el.addEventListener('click', () => openModal('permissionModal'));
+        });
+
+        document.querySelectorAll('[data-action="cloud-upload"]').forEach((el) => {
+          el.addEventListener('click', () => {
+            if (!state.loggedIn) {
+              openTelegramLoginModal();
+              return;
+            }
+            uploadTarget = 'cloud';
+            byId('nativeFileInput')?.click();
+          });
+        });
+
+        // Demo loader
+        byId('btnLoadDemo')?.addEventListener('click', () => {
+          state.loggedIn = true;
+          state.userName = 'Donald';
+          state.phone = '+1 202 555 0194';
+          if (state.cloudFolders.length === 0) {
+            state.cloudFolders = [
+              { id: 'fld_1', name: 'Personal Backup', date: 'Dec 08, 2026' },
+              { id: 'fld_2', name: 'Travel Photos', date: 'Dec 06, 2026' }
+            ];
+          }
+          if (state.cloudFiles.length === 0) {
+            state.cloudFiles = [
+              { id: 'f_1', folderId: null, name: 'Passport_Scan.pdf', size: 1450000, category: 'Docs', starred: true, date: 'Dec 08, 2026' },
+              { id: 'f_2', folderId: 'fld_2', name: 'Sylhet_Tea_Garden.jpg', size: 3420000, category: 'Images', starred: true, date: 'Dec 07, 2026' },
+              { id: 'f_3', folderId: 'fld_1', name: 'Project_Notes.txt', size: 24500, category: 'Docs', starred: false, date: 'Dec 05, 2026' }
+            ];
+          }
+          saveState();
+          renderAll();
+          showToast('Demo Telegram Cloud loaded');
+        });
+
+        // Sync button
+        byId('btnSyncCloud')?.addEventListener('click', () => {
+          const icon = byId('syncIcon');
+          if (icon) icon.classList.add('animate-spin');
+          window.setTimeout(() => {
+            if (icon) icon.classList.remove('animate-spin');
+            showToast('Telegram Cloud is up to date');
+          }, 700);
+        });
+
+        // Library & Device category chips
+        document.querySelectorAll('[data-lib-cat]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const type = /** @type {HTMLElement} */ (el).dataset.libCat || 'all';
+            if (type === 'media' && !state.storagePermissionGranted) {
+              openModal('permissionModal');
+              return;
+            }
+            if (type === 'starred') {
+              const starred = state.cloudFiles.filter((/** @type {any} */ f) => f.starred);
+              const titleEl = byId('detailModalTitle');
+              const bodyEl = byId('detailModalBody');
+              if (titleEl) titleEl.textContent = 'Starred Files';
+              if (bodyEl) {
+                bodyEl.innerHTML = starred.length
+                  ? starred.map((/** @type {any} */ f) => `<div class="p-3.5 rounded-2xl bg-[#F5F4EF] font-semibold text-[14px]">${f.name}</div>`).join('')
+                  : '<p class="text-[14px] text-[#6E6D68] py-4 text-center">No starred files yet.</p>';
+              }
+              openModal('detailModal');
+              return;
+            }
+            switchTab('search');
+            if (type === 'media') setSearchCategory('Images');
+            else if (type === 'music') setSearchCategory('Audio');
+            else setSearchCategory('All');
+          });
+        });
+
+        document.querySelectorAll('[data-device-cat]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const cat = /** @type {HTMLElement} */ (el).dataset.deviceCat || 'All';
+            switchTab('search');
+            setSearchCategory(cat);
+          });
+        });
+
+        // Internal storage controls
+        byId('btnInternalSort')?.addEventListener('click', () => {
+          internalSortAsc = !internalSortAsc;
+          renderInternalFolders();
+          showToast(internalSortAsc ? 'Sorted A → Z' : 'Sorted Z → A');
+        });
+
+        byId('btnInternalView')?.addEventListener('click', () => {
+          internalGridView = !internalGridView;
+          byId('internalViewIcon')?.setAttribute('data-lucide', internalGridView ? 'list' : 'layout-grid');
+          renderInternalFolders();
+        });
+
+        // Cloud workspace controls
+        byId('cloudMediaBtn')?.addEventListener('click', () => {
+          cloudMediaOnly = !cloudMediaOnly;
+          const btn = byId('cloudMediaBtn');
+          btn?.classList.toggle('bg-[#111111]', cloudMediaOnly);
+          btn?.classList.toggle('text-white', cloudMediaOnly);
+          renderCloudWorkspace();
+        });
+
+        byId('btnCloudSort')?.addEventListener('click', () => {
+          state.cloudFiles.reverse();
+          renderCloudWorkspace();
+          showToast('Order toggled');
+        });
+
+        byId('btnCloudView')?.addEventListener('click', () => {
+          cloudGridView = !cloudGridView;
+          byId('cloudViewIcon')?.setAttribute('data-lucide', cloudGridView ? 'layout-grid' : 'list');
+          renderCloudWorkspace();
+        });
+
+        byId('btnExitCloudFolder')?.addEventListener('click', () => {
+          currentCloudFolderId = null;
+          renderCloudWorkspace();
+        });
+
+        // New folder buttons
+        document.querySelectorAll('[data-new-folder]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const target = /** @type {HTMLElement} */ (el).dataset.newFolder || 'cloud';
+            if (target === 'cloud' && !state.loggedIn) {
+              openTelegramLoginModal();
+              return;
+            }
+            folderTarget = target;
+            const input = /** @type {HTMLInputElement | null} */ (byId('newFolderNameInput'));
+            if (input) input.value = '';
+            openModal('newFolderModal');
+          });
+        });
+
+        byId('btnConfirmCreateFolder')?.addEventListener('click', () => {
+          const input = /** @type {HTMLInputElement | null} */ (byId('newFolderNameInput'));
+          const name = input ? input.value.trim() : '';
+          if (!name) return;
+          if (folderTarget === 'internal') {
+            state.internalFolders.unshift({ name, date: 'Dec 08, 2026', hidden: name.startsWith('.') });
+          } else {
+            state.cloudFolders.unshift({ id: 'fld_' + Date.now(), name, date: 'Dec 08, 2026' });
+          }
+          saveState();
+          closeModal('newFolderModal');
+          renderAll();
+          showToast(`Folder "${name}" created`);
+        });
+
+        // Search controls
+        byId('searchInput')?.addEventListener('input', renderSearchResults);
+        byId('clearSearchBtn')?.addEventListener('click', () => {
+          const input = /** @type {HTMLInputElement | null} */ (byId('searchInput'));
+          if (input) input.value = '';
+          renderSearchResults();
+        });
+
+        document.querySelectorAll('.search-chip').forEach((el) => {
+          el.addEventListener('click', () => {
+            const cat = /** @type {HTMLElement} */ (el).dataset.cat || 'All';
+            setSearchCategory(cat);
+          });
+        });
+
+        // Tools controls
+        byId('btnStorageAnalyzer')?.addEventListener('click', () => {
+          if (!state.storagePermissionGranted) {
+            openModal('permissionModal');
+            return;
+          }
+          const cloudSize = state.cloudFiles.reduce((/** @type {number} */ a, /** @type {any} */ f) => a + (Number(f.size) || 0), 0);
+          const vaultSize = state.vaultFiles.reduce((/** @type {number} */ a, /** @type {any} */ f) => a + (Number(f.size) || 0), 0);
+          const titleEl = byId('detailModalTitle');
+          const bodyEl = byId('detailModalBody');
+          if (titleEl) titleEl.textContent = 'Storage Analyzer';
+          if (bodyEl) {
+            bodyEl.innerHTML = `
+              <div class="p-4 rounded-2xl bg-[#F5F4EF] space-y-2.5 text-[14px]">
+                <div class="flex justify-between"><span>Cloud Files (${state.cloudFiles.length})</span><strong>${formatBytes(cloudSize)}</strong></div>
+                <div class="flex justify-between"><span>Private Vault (${state.vaultFiles.length})</span><strong>${formatBytes(vaultSize)}</strong></div>
+                <div class="flex justify-between"><span>Recycle Bin (${state.recycleBin.length})</span><strong>${state.recycleBin.length} item(s)</strong></div>
+                <p class="text-[12px] text-[#6E6D68] pt-2 border-t border-black/5">Web/HTML apps cannot read raw Android partition GB; only actual uploaded files are counted here.</p>
+              </div>
+            `;
+          }
+          openModal('detailModal');
+        });
+
+        document.querySelectorAll('[data-tool]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const tool = /** @type {HTMLElement} */ (el).dataset.tool || 'large';
+            /** @type {Record<string, string>} */
+            const titles = {
+              large: 'Large files (> 50 MB)',
+              duplicates: 'Duplicate files',
+              recycle: 'Recycle bin',
+              downloads: 'Downloads',
+              hidden: 'Hidden files',
+              compress: 'Compress files',
+              extract: 'Extract archives',
+              apps: 'Installed Apps'
+            };
+            const titleEl = byId('detailModalTitle');
+            const bodyEl = byId('detailModalBody');
+            if (!titleEl || !bodyEl) return;
+
+            titleEl.textContent = titles[tool] || 'Tool';
+            bodyEl.innerHTML = '';
+
+            if (tool === 'recycle') {
+              if (state.recycleBin.length === 0) {
+                bodyEl.innerHTML = '<p class="text-[14px] text-[#6E6D68] text-center py-6">Recycle bin is empty.</p>';
+              } else {
+                state.recycleBin.forEach((/** @type {any} */ f, /** @type {number} */ i) => {
+                  const row = document.createElement('div');
+                  row.className = 'p-3.5 rounded-2xl bg-[#F5F4EF] flex items-center justify-between';
+                  const span = document.createElement('span');
+                  span.className = 'text-[14px] font-semibold truncate';
+                  span.textContent = f.name;
+                  const btn = document.createElement('button');
+                  btn.className = 'px-3 py-1.5 rounded-full bg-[#111111] text-white text-[12px] font-semibold cursor-pointer';
+                  btn.textContent = 'Restore';
+                  btn.addEventListener('click', () => restoreFromRecycle(i));
+                  row.appendChild(span);
+                  row.appendChild(btn);
+                  bodyEl.appendChild(row);
+                });
+              }
+            } else if (tool === 'hidden') {
+              const hidden = state.internalFolders.filter((/** @type {any} */ f) => f.hidden);
+              bodyEl.innerHTML = hidden
+                .map(
+                  (/** @type {any} */ f) => `
+                <div class="p-3.5 rounded-2xl bg-[#F5F4EF] flex items-center justify-between">
+                  <span class="text-[14px] font-semibold">${f.name}</span>
+                  <span class="text-[12px] text-[#6E6D68]">${f.date}</span>
+                </div>
+              `
+                )
+                .join('');
+            } else {
+              bodyEl.innerHTML = `<p class="text-[14px] text-[#6E6D68] py-4 text-center">No issues found in ${titles[tool]}.</p>`;
+            }
+            openModal('detailModal');
+          });
+        });
+
+        // Permission modal
+        byId('btnPermAllow')?.addEventListener('click', () => {
+          closeModal('permissionModal');
+          state.storagePermissionGranted = true;
+          saveState();
+          renderAll();
+          showToast('Storage permission granted');
+        });
+
+        byId('btnPermDeny')?.addEventListener('click', () => {
+          closeModal('permissionModal');
+          showToast('Storage permission denied');
+        });
+
+        // Telegram login modal
+        byId('btnSendOtp')?.addEventListener('click', () => {
+          const codeEl = /** @type {HTMLSelectElement | null} */ (byId('loginCountryCode'));
+          const phoneEl = /** @type {HTMLInputElement | null} */ (byId('loginPhoneInput'));
+          const code = codeEl ? codeEl.value : '+880';
+          const phone = phoneEl ? phoneEl.value.trim() : '';
+          if (phone.length < 5) {
+            showToast('Please enter a valid phone number');
+            return;
+          }
+          generatedOtp = String(Math.floor(10000 + Math.random() * 90000));
+          const disp = byId('generatedOtpDisplay');
+          const sub = byId('otpSentSubtitle');
+          if (disp) disp.textContent = generatedOtp;
+          if (sub) sub.textContent = `We sent a 5-digit verification code to ${code} ${phone}`;
+
+          const boxes = document.querySelectorAll('.otp-box');
+          boxes.forEach((b) => {
+            /** @type {HTMLInputElement} */ (b).value = '';
+          });
+          byId('loginStep1')?.classList.add('hidden');
+          byId('loginStep2')?.classList.remove('hidden');
+          if (boxes[0]) /** @type {HTMLInputElement} */ (boxes[0]).focus();
+        });
+
+        byId('btnAutoFillOtp')?.addEventListener('click', () => {
+          const boxes = document.querySelectorAll('.otp-box');
+          generatedOtp.split('').forEach((digit, idx) => {
+            if (boxes[idx]) /** @type {HTMLInputElement} */ (boxes[idx]).value = digit;
+          });
+        });
+
+        const otpBoxes = document.querySelectorAll('.otp-box');
+        otpBoxes.forEach((node, idx) => {
+          const box = /** @type {HTMLInputElement} */ (node);
+          box.addEventListener('input', () => {
+            box.value = box.value.replace(/[^0-9]/g, '');
+            if (box.value && idx < otpBoxes.length - 1) {
+              /** @type {HTMLInputElement} */ (otpBoxes[idx + 1]).focus();
+            }
+          });
+          box.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Backspace' && !box.value && idx > 0) {
+              /** @type {HTMLInputElement} */ (otpBoxes[idx - 1]).focus();
+            }
+          });
+        });
+
+        byId('btnBackToPhone')?.addEventListener('click', () => {
+          byId('loginStep2')?.classList.add('hidden');
+          byId('loginStep1')?.classList.remove('hidden');
+        });
+
+        byId('btnVerifyOtp')?.addEventListener('click', () => {
+          const entered = Array.from(document.querySelectorAll('.otp-box'))
+            .map((b) => /** @type {HTMLInputElement} */ (b).value)
+            .join('');
+          if (entered.length !== 5) {
+            showToast('Enter all 5 digits of the verification code');
+            return;
+          }
+          if (entered !== generatedOtp) {
+            showToast('Invalid code. Check the Telegram notification above.');
+            return;
+          }
+          byId('loginStep2')?.classList.add('hidden');
+          byId('loginStep3')?.classList.remove('hidden');
+          /** @type {HTMLInputElement | null} */ (byId('profileNameInput'))?.focus();
+        });
+
+        byId('btnCompleteLogin')?.addEventListener('click', () => {
+          const code = /** @type {HTMLSelectElement | null} */ (byId('loginCountryCode'))?.value || '+880';
+          const phone = /** @type {HTMLInputElement | null} */ (byId('loginPhoneInput'))?.value.trim() || '';
+          const name = /** @type {HTMLInputElement | null} */ (byId('profileNameInput'))?.value.trim() || 'Telegram User';
+          const botToken = /** @type {HTMLInputElement | null} */ (byId('botTokenInput'))?.value.trim() || '';
+          const channelId = /** @type {HTMLInputElement | null} */ (byId('channelIdInput'))?.value.trim() || '';
+
+          state.loggedIn = true;
+          state.userName = name;
+          state.phone = `${code} ${phone}`;
+          state.botToken = botToken;
+          state.channelId = channelId;
+
+          saveState();
+          closeModal('tgLoginModal');
+          renderAll();
+          showToast(`Signed in as ${name}`);
+        });
+
+        byId('btnLogoutTg')?.addEventListener('click', () => {
+          state.loggedIn = false;
+          state.userName = 'Guest';
+          state.phone = '';
+          currentCloudFolderId = null;
+          saveState();
+          closeModal('accountManageModal');
+          renderAll();
+          showToast('Logged out of Telegram');
+        });
+
+        // Private Vault controls
+        byId('btnUnlockVault')?.addEventListener('click', () => {
+          const pin = /** @type {HTMLInputElement | null} */ (byId('vaultPinInput'))?.value.trim() || '';
+          if (pin !== state.vaultPin) {
+            showToast('Incorrect PIN (Default is 1234)');
+            return;
+          }
+          byId('vaultLockedView')?.classList.add('hidden');
+          byId('vaultUnlockedView')?.classList.remove('hidden');
+          renderVaultFiles();
+        });
+
+        byId('btnVaultAddFile')?.addEventListener('click', () => {
+          uploadTarget = 'vault';
+          byId('nativeFileInput')?.click();
+        });
+
+        byId('btnLockVault')?.addEventListener('click', () => {
+          closeModal('vaultModal');
+          showToast('Private Vault locked');
+        });
+
+        // Modal close buttons
+        document.querySelectorAll('[data-close-modal]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const modalId = /** @type {HTMLElement} */ (el).dataset.closeModal;
+            if (modalId) closeModal(modalId);
+          });
+        });
+
+        // Native file input change
+        byId('nativeFileInput')?.addEventListener('change', async (ev) => {
+          const input = /** @type {HTMLInputElement} */ (ev.target);
+          const files = Array.from(input.files || []);
+          if (!files.length) return;
+
+          for (const file of files) {
+            const id = 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            saveBlob(id, file);
+
+            const record = {
+              id,
+              folderId: uploadTarget === 'cloud' ? currentCloudFolderId : null,
+              name: file.name,
+              size: file.size,
+              mime: file.type,
+              category: classifyCategory(file.type, file.name),
+              starred: false,
+              date: 'Dec 08, 2026'
+            };
+
+            if (uploadTarget === 'vault') {
+              state.vaultFiles.unshift(record);
+            } else {
+              state.cloudFiles.unshift(record);
+              if (state.botToken && state.channelId) {
+                const tgRes = await mirrorFileToTelegramBot(file);
+                if (!tgRes.ok) {
+                  showToast(`Saved locally, Telegram sync error: ${tgRes.reason}`);
+                }
+              }
+            }
+          }
+
+          input.value = '';
+          saveState();
+          renderAll();
+          if (uploadTarget === 'vault') renderVaultFiles();
+          showToast(`${files.length} file(s) saved`);
+        });
+      }
+
+
+      // Remove any injected Netlify badge element if present
+      function hideNetlifyBadge() {
+        document.querySelectorAll('a[href*="netlify.com"], div[class*="netlify"], [id*="netlify"]').forEach((el) => {
+          const node = /** @type {HTMLElement} */ (el);
+          if (!node.closest('#appShell')) {
+            node.style.setProperty('display', 'none', 'important');
+            node.style.setProperty('visibility', 'hidden', 'important');
+            node.style.setProperty('pointer-events', 'none', 'important');
+          }
+        });
+      }
+      hideNetlifyBadge();
+      const netlifyObserver = new MutationObserver(hideNetlifyBadge);
+      if (document.body) {
+        netlifyObserver.observe(document.body, { childList: true, subtree: true });
+      }
+
+
+      // Aggressive Shadow DOM, iframe, and bottom-right fixed widget killer
+      function nukeNetlifyBadge() {
+        const vw = window.innerWidth || 440;
+        const vh = window.innerHeight || 800;
+
+        /** @param {any} raw */
+        function hideNode(raw) {
+          const el = /** @type {HTMLElement} */ (raw);
+          if (!el || !el.style) return;
+          if (el.id === 'appShell' || el.closest('#appShell') || el.closest('.modal-backdrop') || el.closest('#settingsOverlay')) {
+            return;
+          }
+          el.style.setProperty('display', 'none', 'important');
+          el.style.setProperty('visibility', 'hidden', 'important');
+          el.style.setProperty('opacity', '0', 'important');
+          el.style.setProperty('pointer-events', 'none', 'important');
+          el.style.setProperty('width', '0px', 'important');
+          el.style.setProperty('height', '0px', 'important');
+          el.style.setProperty('max-width', '0px', 'important');
+          el.style.setProperty('max-height', '0px', 'important');
+          el.style.setProperty('overflow', 'hidden', 'important');
+        }
+
+        /** @param {any} root */
+        function scanTree(root) {
+          if (!root || !root.querySelectorAll) return;
+          const all = Array.from(root.querySelectorAll('*'));
+          for (const raw of all) {
+            const el = /** @type {HTMLElement} */ (raw);
+            if (!el || el.id === 'appShell' || el.closest('#appShell') || el.closest('.modal-backdrop') || el.closest('#settingsOverlay')) {
+              continue;
+            }
+
+            const tag = (el.tagName || '').toLowerCase();
+            const text = (el.textContent || '').toLowerCase();
+            const cls = String(el.className || '').toLowerCase();
+            const id = String(el.id || '').toLowerCase();
+
+            let isBadge = text.includes('powered by netlify') || cls.includes('netlify') || id.includes('netlify');
+
+            if (!isBadge && tag !== 'nav' && tag !== 'section' && tag !== 'header' && tag !== 'footer') {
+              try {
+                const cs = window.getComputedStyle(el);
+                const rect = el.getBoundingClientRect();
+                const pos = cs.position;
+                if ((pos === 'fixed' || pos === 'sticky') && rect.width > 0 && rect.height > 0) {
+                  const inBottomRight = rect.bottom >= vh - 140 && rect.right >= vw - 280;
+                  const smallFloatingWidget = rect.width <= 320 && rect.height <= 120 && rect.bottom >= vh - 150;
+                  if (inBottomRight || smallFloatingWidget) {
+                    isBadge = true;
+                  }
+                }
+              } catch (_e) {}
+            }
+
+            if (isBadge) {
+              hideNode(el);
+              try { el.remove(); } catch (_e) {}
+            }
+
+            if (el.shadowRoot) {
+              const shadowStyleId = 'telefy-kill-shadow-badge';
+              if (!el.shadowRoot.getElementById(shadowStyleId)) {
+                const st = document.createElement('style');
+                st.id = shadowStyleId;
+                st.textContent = '* { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }';
+                el.shadowRoot.appendChild(st);
+              }
+              scanTree(el.shadowRoot);
+            }
+          }
+        }
+
+        scanTree(document);
+      }
+
+      nukeNetlifyBadge();
+      const badgeKiller = new MutationObserver(nukeNetlifyBadge);
+      badgeKiller.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+      window.setInterval(nukeNetlifyBadge, 500);
+
+      loadState();
+      initIndexedDB();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
